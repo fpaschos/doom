@@ -192,6 +192,12 @@ NAMEs, not loaded. Only those config.el loads with `+my/feature!' can be.")
 
 (load (expand-file-name ".local/init.el" +my/local-root) t t t)
 
+;; Emacs's own saved answers (M-x customize, `!' to a project's local
+;; variables): in .local/custom.el with your settings, out of git. Doom loads
+;; only its own custom.el, so this one is loaded here, before any file opens.
+(setq custom-file (expand-file-name ".local/custom.el" +my/local-root))
+(load custom-file t t t)
+
 ;; ====== CODE ======
 
 ;; Each feature, config/NAME. One loaded with `+my/feature!' (config/emacs/
